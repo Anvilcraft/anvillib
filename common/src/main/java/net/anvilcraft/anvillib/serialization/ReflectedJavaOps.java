@@ -140,7 +140,7 @@ public class ReflectedJavaOps implements DynamicOps<Object> {
     @Override
     public DataResult<Object> mergeToMap(Object map, Object key, Object value) {
         if (map == null) {
-            return DataResult.success(Map.of(key, value));
+            return DataResult.success(new HashMap<>(Map.of(key, value)));
         } else if (map instanceof Map<?, ?> m) {
             Map<Object, Object> newMap = new HashMap<>(m);
             newMap.put(key, value);
